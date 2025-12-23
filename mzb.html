@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="mzb.css">
+</head>
+<body>
+    <div class="full">
+       
+<div class="container">
+        <p>This Website is under maintenanace</p>
+        <h1>We are <span>Launching</span> Soon</h1>
+    </div>
+    <div class="launch-time">
+        <div>
+            <p id="days">00</p>
+            <span>Days</span>
+        </div>
+        <div>
+            <p id="hours">00</p>
+            <span>Hours</span>
+        </div>
+        <div>
+            <p id="minutes">00</p>
+            <span>Minutes</span>
+        </div>
+        <div>
+        <p id="seconds">00</p>
+        <span>Seconds</span>
+        </div>
+        </div>
+   
+
+<!-- Your existing content here -->
+
+<button type="button" id="learnMoreBtn">
+    Learn More <img src="si--play-fill.png" alt="Play icon">
+</button>
+
+<!-- Modal Structure -->
+<div id="brandModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2> ELVEN THREADS</h2>
+        <p>
+            ELVEN THREADS is a modern fashion brand that blends elegance, comfort, 
+            and quality. Our collections are inspired by global trends and designed 
+            for individuals who want to stand out with confidence. From everyday 
+            essentials to special occasion wear, we craft pieces that tell a story 
+            of sophistication and style.
+        </p>
+    </div>
+</div>
+
+       
+       </div>
+        </div>
+
+        <script>
+            var countDownDate=new Date("December10,2025").getTime();
+            var x= setInterval(function(){
+                var now=new Date().getTime();
+                var distance=countDownDate - now;
+
+                var days=Math.floor(distance/(1000*60*60*24));
+                var hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+                var minutes=Math.floor((distance%(1000*60*60))/(1000*60));
+                var seconds=Math.floor((distance%(1000*60))/1000);
+
+                document.getElementById("days").innerHTML=days;
+                 document.getElementById("hours").innerHTML=hours;
+                  document.getElementById("minutes").innerHTML=minutes;
+                   document.getElementById("seconds").innerHTML=seconds;
+
+                   if (distance < 0) {
+    clearInterval(x);
+    document.getElementById("days").innerHTML = "00";
+    document.getElementById("hours").innerHTML = "00";
+    document.getElementById("minutes").innerHTML = "00";
+    document.getElementById("seconds").innerHTML = "00";
+}
+            },1000);
+
+
+// Modal Elements
+var modal = document.getElementById("brandModal");
+var btn = document.getElementById("learnMoreBtn");
+var span = document.getElementsByClassName("close")[0];
+
+// Open Modal
+btn.onclick = function() {
+    modal.style.display = "block";
+}
+
+// Close Modal on X click
+span.onclick = function() {
+    modal.style.display = "none";
+}
+
+// Close Modal when clicking outside
+window.onclick = function(event) {
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+
+        </script>
+   
+</body>
+</html>
